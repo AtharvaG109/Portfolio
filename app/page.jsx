@@ -31,6 +31,11 @@ const featuredProject = getFeaturedProject();
 const newestProject = getNewestProject();
 const recentProjects = getRecentProjects(4);
 const latestPost = getSortedContent("blog")[0] ?? null;
+const lastUpdated = new Date(`${siteConfig.lastUpdated}T00:00:00Z`);
+const formatUpdated = (options) =>
+  new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(lastUpdated);
+const releaseWindow = `${formatUpdated({ month: "short" }).toUpperCase()} / ${formatUpdated({ year: "numeric" })}`;
+const updatedLabel = formatUpdated({ month: "short", day: "numeric" });
 const heroProofChips = [
   "Local-first products",
   "Security engineering",
@@ -150,7 +155,7 @@ export default function HomePage() {
             <AnimateIn className="surface hero-aside hero-release-card" delay={0.12}>
               <div className="release-card-head">
                 <p className="micro-label">Current release window</p>
-                <span>JUL / 2026</span>
+                <span>{releaseWindow}</span>
               </div>
 
               <div className="hero-release-lead">
@@ -171,8 +176,8 @@ export default function HomePage() {
                   <span>automated tests</span>
                 </div>
                 <div>
-                  <strong>3</strong>
-                  <span>new case studies</span>
+                  <strong>{recentProjects.length}</strong>
+                  <span>recent case studies</span>
                 </div>
               </div>
 
@@ -191,7 +196,7 @@ export default function HomePage() {
 
               <div className="hero-release-footer">
                 <span>Local evidence reviewed</span>
-                <span>Updated Jul 24</span>
+                <span>Updated {updatedLabel}</span>
               </div>
             </AnimateIn>
           </TiltCard>
@@ -202,9 +207,9 @@ export default function HomePage() {
         <AnimateIn delay={0.04}>
           <SectionHeading
             index="00"
-            eyebrow="New since the last portfolio release"
-            title="Three new builds. Three different proof paths."
-            copy="Clinical workflow, defensive training, and native macOS product engineering—each shown with current maturity, safety boundaries, and validation evidence."
+            eyebrow="Recent work"
+            title="Four recent builds. Four different proof paths."
+            copy="Clinical workflow, native macOS utility, defensive training, and encrypted vault work—each shown with current maturity, safety boundaries, and validation evidence."
           />
         </AnimateIn>
 
