@@ -1,0 +1,8 @@
+/* Pages not yet moved to the new styles still read globals.css. Keeping it in a
+   layer means everything below always wins over it. */
+@import "../globals.css" layer(legacy);
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./stack.css";
+@import "./home.css";

@@ -1,16 +1,12 @@
-import "./globals.css";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import "./styles/index.css";
+import { Inter, JetBrains_Mono } from "next/font/google";
 
 const fontInter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const fontSpaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 const fontJetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 import { AnalyticsScript } from "@/components/analytics-script";
 import { BackToTop } from "@/components/back-to-top";
-import { CardSpotlight } from "@/components/card-spotlight";
 import { CommandPalette } from "@/components/command-palette";
-import { CursorGlow } from "@/components/cursor-glow";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buildSearchEntries } from "@/lib/search-data";
@@ -26,15 +22,16 @@ const googleSiteVerificationToken =
   "Q1qnn9j21GEvPg9Dx-20kHfxkeiG0zOffzHTG2Dr_Ug";
 const themeInitScript = `
   (function () {
+    document.documentElement.dataset.js = "";
     try {
       var key = "atharva-site-theme";
       var stored = window.localStorage.getItem(key);
-      var theme = stored === "light" || stored === "dark" ? stored : "dark";
+      var theme = stored === "light" || stored === "dark" ? stored : "light";
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
     } catch (error) {
-      document.documentElement.dataset.theme = "dark";
-      document.documentElement.style.colorScheme = "dark";
+      document.documentElement.dataset.theme = "light";
+      document.documentElement.style.colorScheme = "light";
     }
   })();
 `;
@@ -101,7 +98,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontInter.variable} ${fontSpaceGrotesk.variable} ${fontJetBrainsMono.variable}`}
+      className={`${fontInter.variable} ${fontJetBrainsMono.variable}`}
     >
       <head>
         <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -112,12 +109,6 @@ export default function RootLayout({ children }) {
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <ScrollProgress />
-        <CardSpotlight />
-        <CursorGlow />
-        <div className="grain-overlay" aria-hidden="true" />
-        <div className="page-backdrop page-backdrop-left" />
-        <div className="page-backdrop page-backdrop-right" />
         <SiteHeader />
         {children}
         <SiteFooter />

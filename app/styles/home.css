@@ -1,0 +1,241 @@
+.intro {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: min(calc(86svh - var(--nav-height)), 820px);
+  padding-block: 4.5rem;
+  text-align: center;
+}
+
+.intro h1 {
+  max-width: 12ch;
+  font-size: var(--size-display);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.intro-lead {
+  max-width: 30ch;
+  margin: 1.5rem 0 0;
+  font-size: var(--size-subtitle);
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+}
+
+.intro-proof {
+  margin: 1rem 0 2.25rem;
+  color: var(--muted);
+}
+
+.intro-lead,
+.intro-proof {
+  text-wrap: balance;
+}
+
+.intro .actions {
+  justify-content: center;
+}
+
+.block {
+  padding-top: var(--space-section);
+}
+
+.block > .title {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Work tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+}
+
+.tile-wide {
+  grid-column: 1 / -1;
+}
+
+.tile-copy {
+  display: grid;
+  justify-items: center;
+  padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3rem) 0;
+  text-align: center;
+}
+
+.tile h3 {
+  font-size: var(--size-subtitle);
+}
+
+.tile-wide h3 {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.tile-copy p {
+  max-width: 34ch;
+  margin: 0.75rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.tile .actions {
+  justify-content: center;
+}
+
+.tile-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+}
+
+@media (max-width: 760px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      animation: tile-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes tile-settle {
+  from {
+    transform: scale(0.94);
+  }
+}
+
+/* Plain project list */
+.plain-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.plain-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.plain-list strong {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: color 0.2s var(--ease);
+}
+
+.plain-list span {
+  color: var(--muted);
+}
+
+.plain-list a:hover strong {
+  color: var(--accent);
+}
+
+.plain-list a::after {
+  content: "";
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid var(--muted);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.list-end {
+  margin: 1.25rem 0 0;
+}
+
+@media (max-width: 760px) {
+  .plain-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .plain-list strong,
+  .plain-list span {
+    grid-column: 1;
+  }
+
+  .plain-list a::after {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* Credentials */
+.creds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin: 0;
+}
+
+.creds dt {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.creds dd {
+  max-width: 28ch;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .creds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Writing and contact */
+.note-tile {
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+}
+
+.note-tile h2 {
+  max-width: 18ch;
+  font-size: var(--size-title);
+  letter-spacing: -0.03em;
+}
+
+.note-tile p {
+  max-width: 56ch;
+  margin: 1rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.closing {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding-top: var(--space-section);
+  text-align: center;
+}
+
+.closing .title {
+  max-width: 16ch;
+}

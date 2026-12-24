@@ -1,74 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 const STORAGE_KEY = "atharva-site-theme";
-const THEMES = ["dark", "light"];
-
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.style.colorScheme = theme;
-  window.dispatchEvent(new CustomEvent("atharva-theme-change", { detail: theme }));
-}
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState("dark");
+  function handleClick() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
 
-  useEffect(() => {
-    const current = document.documentElement.dataset.theme;
-    if (THEMES.includes(current)) {
-      setTheme(current);
-    } else {
-      applyTheme("dark");
+    root.dataset.theme = next;
+    root.style.colorScheme = next;
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // The theme still changes for this visit when storage is unavailable.
     }
-
-    function handleThemeChange(event) {
-      if (THEMES.includes(event.detail)) {
-        setTheme(event.detail);
-      }
-    }
-
-    function handleStorage(event) {
-      if (event.key && event.key !== STORAGE_KEY) {
-        return;
-      }
-
-      const nextTheme = document.documentElement.dataset.theme;
-      if (THEMES.includes(nextTheme)) {
-        setTheme(nextTheme);
-      }
-    }
-
-    window.addEventListener("atharva-theme-change", handleThemeChange);
-    window.addEventListener("storage", handleStorage);
-
-    return () => {
-      window.removeEventListener("atharva-theme-change", handleThemeChange);
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, []);
-
-  function handleSelect(nextTheme) {
-    setTheme(nextTheme);
-    applyTheme(nextTheme);
-    window.localStorage.setItem(STORAGE_KEY, nextTheme);
   }
 
   return (
-    <div className="theme-toggle" role="group" aria-label="Choose color theme">
-      <span className="theme-toggle-label">Theme</span>
-      {THEMES.map((option) => (
-        <button
-          key={option}
-          type="button"
-          className={`theme-toggle-option ${theme === option ? "theme-toggle-option-active" : ""}`}
-          aria-pressed={theme === option}
-          title={option === "dark" ? "Use dark mode" : "Use light mode"}
-          onClick={() => handleSelect(option)}
-        >
-          {option === "dark" ? "Dark" : "Light"}
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className="icon-button"
+      onClick={handleClick}
+      aria-label="Switch between light and dark"
+    >
+      <svg className="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+      </svg>
+      <svg className="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+      </svg>
+    </button>
   );
 }

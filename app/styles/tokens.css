@@ -1,0 +1,80 @@
+:root,
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f4f5f7;
+  --surface: #f4f5f7;
+  --surface-strong: #ffffff;
+  --surface-soft: #f4f5f7;
+  --surface-elevated: #ffffff;
+  --surface-panel: #f4f5f7;
+  --popover-bg: #ffffff;
+  --field-bg: #ffffff;
+  --field-placeholder: #6b7280;
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --line: #dde0e5;
+  --line-strong: #c3c8d0;
+  --text: #16181d;
+  --text-strong: #16181d;
+  --muted: #5f6570;
+  --accent: #1b5fd9;
+  --accent-strong: #154db3;
+  --accent-soft: rgba(27, 95, 217, 0.12);
+  --accent-light: rgba(27, 95, 217, 0.12);
+  --accent-glow: transparent;
+  --on-accent: #ffffff;
+  --warm: var(--accent);
+  --warm-soft: var(--accent-soft);
+  --art-1: #ffffff;
+  --art-2: #dfe3e9;
+  --art-3: #b9c0cb;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #000000;
+  --bg-alt: #15171c;
+  --surface: #15171c;
+  --surface-strong: #1e2127;
+  --surface-soft: #15171c;
+  --surface-elevated: #1e2127;
+  --surface-panel: #15171c;
+  --popover-bg: #1e2127;
+  --field-bg: #0c0d10;
+  --field-placeholder: #8b919d;
+  --header-bg: rgba(0, 0, 0, 0.76);
+  --line: #2a2e36;
+  --line-strong: #434954;
+  --text: #f3f4f6;
+  --text-strong: #f3f4f6;
+  --muted: #a0a6b1;
+  --accent: #6ea2ff;
+  --accent-strong: #97bcff;
+  --accent-soft: rgba(110, 162, 255, 0.18);
+  --accent-light: rgba(110, 162, 255, 0.18);
+  --accent-glow: transparent;
+  --on-accent: #06112a;
+  --art-1: #2c313a;
+  --art-2: #3b414d;
+  --art-3: #5a6271;
+  color-scheme: dark;
+}
+
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, var(--font-inter), "Segoe UI", sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  --size-display: clamp(2.75rem, 1.35rem + 6vw, 5.25rem);
+  --size-title: clamp(2rem, 1.3rem + 3vw, 3.5rem);
+  --size-subtitle: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --size-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --size-body: 1.0625rem;
+  --size-small: 0.875rem;
+
+  --space-section: clamp(4.5rem, 2.5rem + 8vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --shell: 1180px;
+  --radius-tile: 28px;
+  --nav-height: 48px;
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+}

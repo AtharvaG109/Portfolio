@@ -19,6 +19,9 @@ const basePath = normalizeBasePath(configuredBasePath || inferredBasePath);
 const nextConfig = {
   output: "export",
   trailingSlash: true,
+  experimental: {
+    viewTransition: true
+  },
   images: {
     unoptimized: true
   },

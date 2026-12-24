@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { AnimateIn } from "@/components/animate-in";
 import { ProjectDemo } from "@/components/project-demo";
+import { ProjectTitle } from "@/components/project-title";
 import { ProjectStoryboard } from "@/components/project-storyboard";
 import { ProofTerminal } from "@/components/proof-terminal";
 import { RichContent } from "@/components/rich-content";
@@ -102,7 +103,9 @@ export default async function ProjectPage({ params }) {
             {project.featured ? <span className="project-badge">Featured project</span> : null}
             <span className="project-badge project-badge-muted">{project.maturity}</span>
           </div>
-          <h1>{project.title}</h1>
+          <ProjectTitle slug={project.slug} as="h1">
+            {project.title}
+          </ProjectTitle>
           <p className="project-outcome-lead">{project.outcomeLine}</p>
           <p className="muted hero-copy">{project.summary}</p>
           {project.readIf ? (

@@ -57,14 +57,24 @@ export function CommandPalette({ entries }) {
       }
     };
 
+    const onOpen = () => setIsOpen(true);
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("open-quick-search", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("open-quick-search", onOpen);
+    };
   }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
+      const opener = document.activeElement;
       const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
-      return () => window.cancelAnimationFrame(frame);
+      return () => {
+        window.cancelAnimationFrame(frame);
+        opener?.focus?.({ preventScroll: true });
+      };
     }
 
     return undefined;
