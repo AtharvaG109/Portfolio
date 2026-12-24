@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { AnimateIn } from "@/components/animate-in";
 import { PageHero } from "@/components/page-hero";
 import { StructuredData } from "@/components/structured-data";
 import {
@@ -37,67 +36,51 @@ const nowSchema = [
 ];
 
 const columns = [
-  { key: "building", eyebrow: "Building", title: "What I am shipping" },
-  { key: "studying", eyebrow: "Studying", title: "What I am learning" },
-  { key: "reading", eyebrow: "Reading", title: "What I am following" }
+  { key: "building", title: "Building" },
+  { key: "studying", title: "Studying" },
+  { key: "reading", title: "Reading" }
 ];
 
 export default function NowPage() {
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main">
+    <main id="main-content" tabIndex="-1">
       <StructuredData data={nowSchema} />
-      <PageHero
-        eyebrow="Now"
-        title="What I am focused on right now."
-        copy={nowSnapshot.intro}
-        actions={[
-          { label: "See the projects", href: "/projects/", variant: "primary" },
-          { label: "Read the writing", href: "/blog/", variant: "secondary" }
-        ]}
-      />
+      <PageHero title="What I am focused on right now." copy={nowSnapshot.intro} />
 
-      <section className="section-block">
-        <p className="now-updated muted">
-          Last updated{" "}
-          <time dateTime={nowSnapshot.updated}>{formatPublishedDate(nowSnapshot.updated)}</time>. Inspired by the{" "}
-          <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" className="text-link">
-            /now page
-          </a>{" "}
-          movement.
-        </p>
-
-        <div className="now-columns">
-          {columns.map((column, index) => (
-            <AnimateIn key={column.key} className="surface panel-card now-column" delay={0.06 + index * 0.05}>
-              <p className="eyebrow">{column.eyebrow}</p>
+      <section className="wrap" aria-label="Current focus">
+        <div className="points" data-columns="3">
+          {columns.map((column) => (
+            <article key={column.key} className="flow">
               <h2>{column.title}</h2>
-              <ul className="bullet-list">
+              <ul>
                 {nowSnapshot[column.key].map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </AnimateIn>
+            </article>
           ))}
         </div>
 
-        <AnimateIn className="surface panel-card now-cta" delay={0.2}>
-          <div>
-            <p className="eyebrow">Stay in the loop</p>
-            <h2>This page changes as the work does.</h2>
-            <p className="muted">
-              Want the deeper version? The projects and writing carry the full evidence behind each
-              line above.
-            </p>
-          </div>
-          <div className="cta-row">
-            <Link href="/projects/" className="button button-primary">
-              Browse case studies
-            </Link>
-            <Link href="/about/" className="button button-secondary">
-              How I work
-            </Link>
-          </div>
-        </AnimateIn>
+        <p className="page-note">
+          Last updated{" "}
+          <time dateTime={nowSnapshot.updated}>{formatPublishedDate(nowSnapshot.updated)}</time>. Inspired by the{" "}
+          <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">
+            /now page
+          </a>{" "}
+          movement.
+        </p>
+      </section>
+
+      <section className="wrap closing">
+        <h2 className="title">This page changes as the work does.</h2>
+        <div className="actions">
+          <Link href="/projects/" className="btn">
+            Browse case studies
+          </Link>
+          <Link href="/about/" className="more">
+            How I work
+          </Link>
+        </div>
       </section>
     </main>
   );

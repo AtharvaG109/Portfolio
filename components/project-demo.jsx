@@ -78,57 +78,52 @@ export function ProjectDemo({ slug }) {
   }
 
   return (
-    <section className="article-section project-demo-shell" aria-labelledby="project-demo-heading">
-      <div className="section-heading project-section-heading">
-        <p className="eyebrow">Interactive Demo</p>
-        <h2 id="project-demo-heading">{demo.title}</h2>
-        <p className="muted">{demo.intro}</p>
+    <section className="wrap block" aria-labelledby="project-demo-heading">
+      <div className="block-head">
+        <h2 id="project-demo-heading" className="title">
+          {demo.title}
+        </h2>
+        <p className="block-copy">{demo.intro}</p>
       </div>
 
-      <div className="demo-console">
-        <div className="demo-toolbar" role="toolbar" aria-label="Demo mode">
-          {demo.modes.map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              className={`chip ${mode === activeMode ? "chip-active" : ""}`}
-              onClick={() => setActiveMode(mode)}
-              aria-pressed={mode === activeMode}
-            >
-              {mode}
-            </button>
-          ))}
-        </div>
-
-        <div className="demo-grid">
-          <div className="event-stream" aria-label={`${demo.title} event stream`}>
-            {demo.events.map((event, index) => (
+      <div className="demo">
+        <div>
+          <div className="pills" role="group" aria-label="Demo mode">
+            {demo.modes.map((mode) => (
               <button
-                key={`${event.time}-${event.label}`}
+                key={mode}
                 type="button"
-                className={`event-row event-${event.severity} ${index === activeIndex ? "event-row-active" : ""}`}
-                onClick={() => setActiveIndex(index)}
+                className="pill"
+                onClick={() => setActiveMode(mode)}
+                aria-pressed={mode === activeMode}
               >
-                <span>{event.time}</span>
-                <strong>{event.label}</strong>
-                <em>{severityCopy[event.severity]}</em>
+                {mode}
               </button>
             ))}
           </div>
 
-          <div className={`event-detail event-${activeEvent.severity}`}>
-            <p className="micro-label">{activeMode}</p>
-            <h3>{activeEvent.label}</h3>
-            <p>{activeEvent.signal}</p>
-            <div className="trace-bar" aria-hidden="true">
-              {demo.events.map((event, index) => (
-                <span
-                  key={`${event.label}-bar`}
-                  className={`trace-segment trace-${event.severity} ${index <= activeIndex ? "trace-segment-lit" : ""}`}
-                />
-              ))}
-            </div>
+          <div className="demo-events" role="group" aria-label={`${demo.title} steps`}>
+            {demo.events.map((event, index) => (
+              <button
+                key={`${event.time}-${event.label}`}
+                type="button"
+                aria-pressed={index === activeIndex}
+                onClick={() => setActiveIndex(index)}
+              >
+                <span>{event.time}</span>
+                <strong>{event.label}</strong>
+              </button>
+            ))}
           </div>
+        </div>
+
+        <div className="demo-detail" aria-live="polite">
+          <p>{activeMode}</p>
+          <h3>{activeEvent.label}</h3>
+          <p>{activeEvent.signal}</p>
+          <p className={`demo-severity demo-severity-${activeEvent.severity}`}>
+            {severityCopy[activeEvent.severity]}
+          </p>
         </div>
       </div>
     </section>

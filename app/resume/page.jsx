@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { AnimateIn } from "@/components/animate-in";
 import { ResumePrintButton } from "@/components/resume-print-button";
+import { ToolList } from "@/components/section";
 import { certifications, education, experience, siteConfig, toolGroups, withBasePath } from "@/lib/site-data";
 
 export const metadata = {
@@ -11,26 +11,24 @@ export const metadata = {
 
 export default function ResumePage() {
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main resume-main">
-      <AnimateIn className="resume-toolbar" delay={0.05}>
-        <div>
-          <p className="eyebrow">Resume</p>
-          <h1>{siteConfig.name}</h1>
-          <p className="muted">{siteConfig.location} • Product, security, platform, and systems engineering • Private technical contact flow</p>
-        </div>
+    <main id="main-content" tabIndex="-1" className="resume">
+      <header className="wrap page-head">
+        <p className="page-label">Resume</p>
+        <h1>{siteConfig.name}</h1>
+        <p className="page-lead">{siteConfig.location} • Product, security, platform, and systems engineering • Private technical contact flow</p>
 
-        <div className="cta-row">
-          <a href={withBasePath("/resume/Atharva_Gham_Resume.txt")} download className="button button-primary">
+        <div className="actions">
+          <a href={withBasePath("/resume/Atharva_Gham_Resume.txt")} download className="btn">
             Download text resume
           </a>
-          <Link href="/contact/" className="button button-secondary">
+          <Link href="/contact/" className="more">
             Start conversation
           </Link>
           <ResumePrintButton />
         </div>
-      </AnimateIn>
+      </header>
 
-      <AnimateIn className="surface resume-sheet" delay={0.08}>
+      <div className="resume-sheet">
         <section className="resume-section">
           <h2>Profile</h2>
           <p>
@@ -51,9 +49,9 @@ export default function ResumePage() {
                 </h3>
                 <p>{item.period}</p>
               </div>
-              <p className="muted">{item.location}</p>
+              <p>{item.location}</p>
               <p>{item.summary}</p>
-              <ul className="bullet-list">
+              <ul>
                 {item.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
@@ -72,7 +70,7 @@ export default function ResumePage() {
                   <p>{item.period}</p>
                 </div>
                 <p>{item.school}</p>
-                <p className="muted">{item.details}</p>
+                <p>{item.details}</p>
               </article>
             ))}
           </div>
@@ -83,7 +81,7 @@ export default function ResumePage() {
               <article key={item.name} className="resume-entry">
                 <h3>{item.name}</h3>
                 <p>{item.issuer}</p>
-                <p className="muted">{item.details}</p>
+                <p>{item.details}</p>
               </article>
             ))}
           </div>
@@ -91,25 +89,9 @@ export default function ResumePage() {
 
         <section className="resume-section">
           <h2>Technical Skills</h2>
-          <div className="preview-list compact-preview-list">
-            {toolGroups.map((group) => (
-              <article key={group.title} className="preview-item">
-                <div className="preview-head preview-head-column">
-                  <h3>{group.title}</h3>
-                  <span>{group.items.length} tools</span>
-                </div>
-                <div className="tag-row">
-                  {group.items.map((item) => (
-                    <span key={item} className="tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+          <ToolList groups={toolGroups} showCount />
         </section>
-      </AnimateIn>
+      </div>
     </main>
   );
 }

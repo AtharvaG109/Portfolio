@@ -132,30 +132,21 @@ export function ContactInterestForm() {
   }
 
   return (
-    <div className="surface contact-form-shell">
-      <div className="contact-form-head">
-        <p className="eyebrow">Private Contact</p>
-        <h2>Start a technical conversation.</h2>
-        <p className="muted">
-          Share the technical context. I review messages directly and keep contact details private.
-        </p>
-      </div>
-
-      <form ref={formRef} className="contact-form" onSubmit={handleSubmit}>
-        <div className="honeypot-field" aria-hidden="true">
+    <div>
+      <form ref={formRef} className="form" onSubmit={handleSubmit}>
+        <div className="honeypot" aria-hidden="true">
           <label htmlFor="company-website">Company website</label>
           <input id="company-website" type="text" name="botcheck" tabIndex="-1" autoComplete="off" />
         </div>
 
-        <fieldset className="contact-fieldset">
+        <fieldset>
           <legend>Contact details</legend>
           <div className="form-grid">
-            <label className="form-field">
+            <label className="field">
               <span>Name</span>
               <input
                 type="text"
                 name="name"
-                className="input-control"
                 placeholder="Your name"
                 autoComplete="name"
                 maxLength="80"
@@ -163,12 +154,11 @@ export function ContactInterestForm() {
               />
             </label>
 
-            <label className="form-field">
+            <label className="field">
               <span>Email</span>
               <input
                 type="email"
                 name="email"
-                className="input-control"
                 placeholder="name@company.com"
                 autoComplete="email"
                 inputMode="email"
@@ -177,21 +167,20 @@ export function ContactInterestForm() {
               />
             </label>
 
-            <label className="form-field">
+            <label className="field">
               <span>Company</span>
               <input
                 type="text"
                 name="company"
-                className="input-control"
                 placeholder="Company or organization"
                 autoComplete="organization"
                 maxLength="120"
               />
             </label>
 
-            <label className="form-field">
+            <label className="field">
               <span>Interest</span>
-              <select name="interest" className="input-control" defaultValue="Backend systems" required>
+              <select name="interest" defaultValue="Backend systems" required>
                 <option>Backend systems</option>
                 <option>Platform engineering</option>
                 <option>Security engineering</option>
@@ -205,36 +194,33 @@ export function ContactInterestForm() {
           </div>
         </fieldset>
 
-        <fieldset className="contact-fieldset">
+        <fieldset>
           <legend>Engineering context</legend>
           <div className="form-grid">
-            <label className="form-field">
+            <label className="field">
               <span>Timeline</span>
               <input
                 type="text"
                 name="timeline"
-                className="input-control"
                 placeholder="Immediate, this quarter, or exploratory"
                 maxLength="80"
               />
             </label>
 
-            <label className="form-field">
+            <label className="field">
               <span>Technical context</span>
               <input
                 type="text"
                 name="role"
-                className="input-control"
                 placeholder="System, project, team, or research area"
                 maxLength="120"
               />
             </label>
 
-            <label className="form-field form-field-full">
+            <label className="field field-full">
               <span>Why this conversation?</span>
               <textarea
                 name="message"
-                className="input-control textarea-control"
                 rows="6"
                 placeholder="Share the problem space, engineering context, and why the discussion would be useful."
                 minLength="20"
@@ -250,13 +236,12 @@ export function ContactInterestForm() {
           <span>I understand this message is sent privately for review and direct contact details are shared selectively.</span>
         </label>
 
-        <div className="contact-form-footer">
-          <div className="form-note">
-            <strong>{contactConfig.deliveryNote}</strong>
-            <span>{contactConfig.phonePolicy}</span>
-          </div>
+        <div className="form-end">
+          <p>
+            {contactConfig.deliveryNote} {contactConfig.phonePolicy}
+          </p>
 
-          <button type="submit" className="button button-secondary contact-submit-button" disabled={isSubmitting}>
+          <button type="submit" className="btn" disabled={isSubmitting}>
             {isSubmitting ? "Sending message..." : "Send message"}
           </button>
         </div>

@@ -1,4 +1,4 @@
-import { AnimateIn } from "@/components/animate-in";
+import { PageHero } from "@/components/page-hero";
 import { LabsPlayground } from "@/components/labs-playground";
 import { StructuredData } from "@/components/structured-data";
 import { buildAbsoluteUrl, createBreadcrumbSchema } from "@/lib/site-data";
@@ -29,16 +29,12 @@ const labsSchema = [
 
 export default function LabsPage() {
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main">
+    <main id="main-content" tabIndex="-1">
       <StructuredData data={labsSchema} />
-      <AnimateIn className="surface page-hero" delay={0.05}>
-        <p className="eyebrow">Labs</p>
-        <h1>Small security tools that make the portfolio hands-on.</h1>
-        <p className="muted hero-copy">
-          These browser-only utilities use sanitized sample data to show the same workflows behind
-          my systems and security projects: decode, parse, match, score, explain, and gate.
-        </p>
-      </AnimateIn>
+      <PageHero
+        title="Small security tools you can try here."
+        copy="These browser-only utilities use sanitized sample data to show the same workflows behind my systems and security projects: decode, parse, match, score, explain, and gate."
+      />
       <LabsPlayground />
     </main>
   );

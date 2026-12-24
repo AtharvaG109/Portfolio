@@ -1,26 +1,62 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   background: var(--bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-height) + 1.5rem);
 }
 
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--size-body);
   line-height: 1.5;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
-body::before,
-body::after {
-  content: none;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 h1,
 h2,
 h3,
 h4 {
+  margin: 0;
   font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.022em;
@@ -41,6 +77,21 @@ p {
 
 main:focus {
   outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 .wrap {
@@ -73,6 +124,14 @@ main:focus {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 
   ::view-transition-group(*),

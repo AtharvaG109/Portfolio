@@ -1,37 +1,23 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#050814"/>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="196" cy="114" r="212" fill="#0EA5E9" fill-opacity="0.14"/>
-  <circle cx="1012" cy="158" r="192" fill="#14B8A6" fill-opacity="0.12"/>
-  <circle cx="916" cy="560" r="240" fill="#F97316" fill-opacity="0.08"/>
-  <rect x="66" y="62" width="1068" height="506" rx="30" fill="url(#panel)" stroke="#94A3B8" stroke-opacity="0.22"/>
-  <rect x="92" y="88" width="164" height="38" rx="19" fill="#0E223A"/>
-  <text x="115" y="113" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="2">BACKEND · PLATFORM · SECURITY</text>
-  <text x="92" y="220" fill="white" font-family="Space Grotesk, Plus Jakarta Sans, sans-serif" font-size="64" font-weight="700">
-    <tspan x="92" dy="0">Atharva Gham</tspan>
-    <tspan x="92" dy="78">Production-minded software engineering</tspan>
-  </text>
-  <text x="94" y="392" fill="#C7D2E2" font-family="Plus Jakarta Sans, sans-serif" font-size="28">
-    <tspan x="94" dy="0">Backend systems, observability, platform workflows,</tspan>
-    <tspan x="94" dy="42">security automation, and case studies grounded in shipped work.</tspan>
-  </text>
-  <rect x="92" y="472" width="212" height="58" rx="16" fill="#0D1A2C" stroke="#1E3A5F"/>
-  <rect x="324" y="472" width="212" height="58" rx="16" fill="#0D1A2C" stroke="#1E3A5F"/>
-  <rect x="556" y="472" width="212" height="58" rx="16" fill="#0D1A2C" stroke="#1E3A5F"/>
-  <text x="118" y="507" fill="white" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">OTel-first</text>
-  <text x="118" y="529" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="16">Service observability</text>
-  <text x="350" y="507" fill="white" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">1,000+ alerts</text>
-  <text x="350" y="529" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="16">Security automation</text>
-  <text x="582" y="507" fill="white" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">40% faster</text>
-  <text x="582" y="529" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="16">Bottleneck identification</text>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#07111F"/>
-      <stop offset="1" stop-color="#050814"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="80" y1="62" x2="1120" y2="568" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#101B30" stop-opacity="0.94"/>
-      <stop offset="1" stop-color="#07111F" stop-opacity="0.94"/>
-    </linearGradient>
-  </defs>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <g font-family="-apple-system, Inter, Helvetica, Arial, sans-serif" fill="#16181d">
+    <text x="80" y="104" font-size="30">Atharva Gham</text>
+    <text font-size="80" font-weight="600" letter-spacing="-3">
+      <tspan x="80" y="400">Software security</tspan>
+      <tspan x="80" y="484">engineer.</tspan>
+    </text>
+    <text x="80" y="548" font-size="32" fill="#5f6570">I break it, catch it, and build it safer.</text>
+  </g>
+  <path d="M790 442l170 98v16l-170-98z" fill="#1b1e24"/>
+  <path d="M1130 442l-170 98v16l170-98z" fill="#262a32"/>
+  <path d="M960 344l170 98-170 98-170-98z" fill="#3a3f4a"/>
+  <path d="M790 358l170 98v16l-170-98z" fill="#1b1e24"/>
+  <path d="M1130 358l-170 98v16l170-98z" fill="#262a32"/>
+  <path d="M960 260l170 98-170 98-170-98z" fill="#3a3f4a"/>
+  <path d="M790 274l170 98v16l-170-98z" fill="#1b1e24"/>
+  <path d="M1130 274l-170 98v16l170-98z" fill="#262a32"/>
+  <path d="M960 176l170 98-170 98-170-98z" fill="#3a3f4a"/>
+  <path d="M790 190l170 98v16l-170-98z" fill="#123f94"/>
+  <path d="M1130 190l-170 98v16l170-98z" fill="#1b56c2"/>
+  <path d="M960 92l170 98-170 98-170-98z" fill="#2f74f0"/>
 </svg>

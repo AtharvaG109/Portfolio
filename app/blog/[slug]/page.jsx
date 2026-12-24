@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AnimateIn } from "@/components/animate-in";
 import { ArticleToc } from "@/components/article-toc";
 import { RichContent } from "@/components/rich-content";
 import { StructuredData } from "@/components/structured-data";
@@ -86,32 +85,23 @@ export default async function BlogPostPage({ params }) {
   ];
 
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main article-main">
+    <main id="main-content" tabIndex="-1">
       <StructuredData data={articleSchema} />
-      <AnimateIn className="article-header" delay={0.05}>
-        <Link href="/blog/" className="back-link">
-          Back to writing
+      <header className="wrap case-head">
+        <Link href="/blog/" className="back">
+          All writing
         </Link>
-        <p className="eyebrow">
-          {post.category} • {post.readTime} •{" "}
+        <h1>{post.title}</h1>
+        <p className="page-lead">{post.excerpt}</p>
+        <p>
+          {post.category}, {post.readTime},{" "}
           <time dateTime={post.publishedAt}>{formatPublishedDate(post.publishedAt)}</time>
         </p>
-        <h1>{post.title}</h1>
-        <p className="muted hero-copy">{post.excerpt}</p>
-        <div className="tag-row">
-          {(post.tags ?? []).map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </AnimateIn>
+      </header>
 
-      <div className="article-layout">
-        <article className="surface article-shell">
-          <AnimateIn className="article-section rich-content" delay={0.08}>
-            <RichContent blocks={post.blocks} />
-          </AnimateIn>
+      <div className="wrap article">
+        <article className="prose">
+          <RichContent blocks={post.blocks} />
         </article>
         <ArticleToc headings={headings} />
       </div>

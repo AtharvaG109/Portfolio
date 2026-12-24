@@ -70,6 +70,7 @@
   text-align: center;
 }
 
+.tile h2,
 .tile h3 {
   font-size: var(--size-subtitle);
 }
@@ -189,6 +190,10 @@
   margin: 0;
 }
 
+.creds[data-columns="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .creds dt {
   font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
   font-weight: 600;
@@ -203,7 +208,8 @@
 }
 
 @media (max-width: 760px) {
-  .creds {
+  .creds,
+  .creds[data-columns="4"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }

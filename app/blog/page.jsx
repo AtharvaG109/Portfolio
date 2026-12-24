@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { AnimateIn } from "@/components/animate-in";
+import { PageHero } from "@/components/page-hero";
 import { StructuredData } from "@/components/structured-data";
 import { getSortedContent } from "@/lib/content";
 import { buildAbsoluteUrl, createBreadcrumbSchema, formatPublishedDate } from "@/lib/site-data";
@@ -31,40 +31,27 @@ export default function BlogIndexPage() {
   const sortedPosts = getSortedContent("blog");
 
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main blog-main">
+    <main id="main-content" tabIndex="-1">
       <StructuredData data={blogIndexSchema} />
-      <AnimateIn className="surface page-hero" delay={0.05}>
-        <p className="eyebrow">Writing</p>
-        <h1>Notes on systems, AI security, and engineering judgment.</h1>
-        <p className="muted hero-copy">
-          This is where project work turns into explanation: what changed, what broke, what the
-          evidence said, and what decision followed from that.
-        </p>
-      </AnimateIn>
+      <PageHero
+        title="Notes on systems, AI security, and engineering judgment."
+        copy="This is where project work turns into explanation: what changed, what broke, what the evidence said, and what decision followed from that."
+      />
 
-      <section className="blog-list">
-        {sortedPosts.map((post, index) => (
-          <AnimateIn key={post.slug} className="surface blog-card" delay={0.08 + index * 0.05}>
-            <div className="blog-card-meta">
-              <span>{post.category}</span>
-              <span>{post.readTime}</span>
-              <time dateTime={post.publishedAt}>{formatPublishedDate(post.publishedAt)}</time>
-            </div>
-            <h2>{post.title}</h2>
-            <p className="muted">{post.excerpt}</p>
-            <div className="tag-row">
-              {(post.tags ?? []).slice(0, 4).map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <Link href={`/blog/${post.slug}/`} className="text-link">
-              Open article
+      <ul className="wrap posts">
+        {sortedPosts.map((post) => (
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}/`}>
+              <h2>{post.title}</h2>
+              <p>{post.excerpt}</p>
+              <p>
+                {post.category}, {post.readTime},{" "}
+                <time dateTime={post.publishedAt}>{formatPublishedDate(post.publishedAt)}</time>
+              </p>
             </Link>
-          </AnimateIn>
+          </li>
         ))}
-      </section>
+      </ul>
     </main>
   );
 }

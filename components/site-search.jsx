@@ -30,10 +30,10 @@ export function SiteSearch({ entries }) {
   }, [activeType, entries, query]);
 
   return (
-    <section className="search-shell">
-      <div className="surface search-controls">
-        <label>
-          <span className="micro-label">Search the portfolio</span>
+    <section className="wrap search">
+      <div className="filters">
+        <label className="field">
+          <span>Search the portfolio</span>
           <input
             type="search"
             value={query}
@@ -56,16 +56,16 @@ export function SiteSearch({ entries }) {
           />
         </label>
         {warning ? (
-          <p className="search-warning" role="alert">
+          <p className="form-status form-status-error" role="alert">
             {warning}
           </p>
         ) : null}
-        <div className="chip-row" role="toolbar" aria-label="Search result type">
+        <div className="pills" role="group" aria-label="Search result type">
           {types.map((type) => (
             <button
               key={type}
               type="button"
-              className={`chip ${type === activeType ? "chip-active" : ""}`}
+              className="pill"
               onClick={() => setActiveType(type)}
               aria-pressed={type === activeType}
             >
@@ -75,21 +75,20 @@ export function SiteSearch({ entries }) {
         </div>
       </div>
 
-      <div className="search-results" aria-live="polite">
+      <ul className="posts" aria-live="polite">
         {results.map((entry) => (
-          <article key={entry.href} className="surface search-result-card">
-            <div className="project-meta">
-              <span>{entry.type}</span>
-              <span>{entry.tags.slice(0, 3).join(" / ")}</span>
-            </div>
-            <h2>{entry.title}</h2>
-            <p className="muted">{entry.summary}</p>
-            <Link href={entry.href} className="text-link">
-              Open result
+          <li key={entry.href}>
+            <Link href={entry.href}>
+              <h2>{entry.title}</h2>
+              <p>{entry.summary}</p>
+              <p>
+                {entry.type}, {entry.tags.slice(0, 3).join(", ")}
+              </p>
             </Link>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
+      {results.length ? null : <p className="page-lead">Nothing matches. Try another term.</p>}
     </section>
   );
 }

@@ -61,7 +61,7 @@ function RichBlock({ block }) {
 
   if (block.type === "list") {
     return (
-      <ul className="bullet-list article-bullets">
+      <ul>
         {block.items.map((item) => (
           <li key={item}>{renderInline(item)}</li>
         ))}
@@ -71,30 +71,22 @@ function RichBlock({ block }) {
 
   if (block.type === "code") {
     return (
-      <div className="code-artifact">
-        <div className="code-artifact-head">
-          <span>{block.language}</span>
-          <span>sanitized artifact</span>
-        </div>
+      <figure className="code-block">
+        <figcaption>Sanitized example</figcaption>
         <pre>
           <code>{block.code}</code>
         </pre>
-      </div>
+      </figure>
     );
   }
 
   if (block.type === "artifact") {
     return (
-      <aside className="artifact-card">
-        <div>
-          <p className="micro-label">{block.attrs.kind || "Artifact"}</p>
-          <h3>{block.attrs.title || "Public artifact"}</h3>
-        </div>
-        <div className="rich-content compact-rich-content">
-          <RichContent blocks={block.children} />
-        </div>
+      <aside className="aside">
+        <h3>{block.attrs.title || "Public artifact"}</h3>
+        <RichContent blocks={block.children} />
         {block.attrs.href ? (
-          <a href={block.attrs.href} className="text-link" target="_blank" rel="noopener noreferrer">
+          <a href={block.attrs.href} className="more" target="_blank" rel="noopener noreferrer">
             Open artifact
           </a>
         ) : null}
@@ -104,7 +96,7 @@ function RichBlock({ block }) {
 
   if (block.type === "metric") {
     return (
-      <aside className="metric-callout">
+      <aside className="aside aside-metric">
         <strong>{block.attrs.value || "Measured signal"}</strong>
         <span>{block.attrs.label || "Portfolio evidence"}</span>
       </aside>
@@ -112,8 +104,7 @@ function RichBlock({ block }) {
   }
 
   return (
-    <aside className="content-callout">
-      <p className="micro-label">{block.attrs?.label || block.type}</p>
+    <aside className="aside">
       {block.attrs?.title ? <h3>{block.attrs.title}</h3> : null}
       <RichContent blocks={block.children ?? []} />
     </aside>

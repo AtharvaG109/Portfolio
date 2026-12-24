@@ -6,7 +6,7 @@ Proof-first Next.js portfolio for product, systems, and security engineering.
 
 ## Features
 
-- Editorial release-desk homepage with product, systems, and security focus
+- Clean homepage with a scroll-driven exploded view of one project
 - Current case studies for ProsthPlan, BreachOps, FocusForge, and SpectreFS
 - Blog index plus article pages
 - MDX-style content files for writing and project case-study expansions
@@ -16,7 +16,7 @@ Proof-first Next.js portfolio for product, systems, and security engineering.
 - Resume page with print/save support
 - Private contact form that opens a direct email draft
 - Downloadable text resume in `public/resume`
-- Motion-based reveal and filter animations with reduced-motion support
+- Shared-title page transitions and CSS scroll motion, all off under reduced motion
 - Google Analytics hook via `NEXT_PUBLIC_GA_ID`
 - Static export configuration for free hosting
 - Web manifest plus public `security.txt`, `llms.txt`, `humans.txt`, and `portfolio-summary.json` metadata
@@ -25,6 +25,7 @@ Proof-first Next.js portfolio for product, systems, and security engineering.
 ## Project Structure
 
 - `app/`: Next.js routes and pages
+- `app/styles/`: design tokens, base, component and page styles
 - `components/`: shared UI and client components
 - `lib/site-data.js`: portfolio content, resume data, blog content
 - `content/`: MDX-style blog posts and project case-study expansions

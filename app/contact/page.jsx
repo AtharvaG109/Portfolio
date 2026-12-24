@@ -11,20 +11,12 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main">
+    <main id="main-content" tabIndex="-1">
       <PageHero
-        eyebrow="Contact"
         title="Start with the technical context."
         copy="Use this page for engineering context, security research, collaboration, writing, or a focused technical discussion."
-        actions={[
-          { label: "View case studies", href: "/projects/", variant: "secondary" },
-          { label: "Read technical notes", href: "/blog/", variant: "primary" }
-        ]}
       />
-
-      <section className="section-block">
-        <ContactPanel />
-      </section>
+      <ContactPanel />
     </main>
   );
 }

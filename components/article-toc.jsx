@@ -58,8 +58,8 @@ export function ArticleToc({ headings }) {
   };
 
   return (
-    <nav className="article-toc" aria-label="On this page">
-      <p className="micro-label">On this page</p>
+    <nav className="toc" aria-label="On this page">
+      <p>On this page</p>
       <ol>
         {headings.map((heading) => (
           <li key={heading.id}>

@@ -140,11 +140,11 @@ export function LabsPlayground() {
       : ["SYN", "SYN/ACK", "HTTP request", "Header parsing", "Rule evaluation"];
 
   return (
-    <div className="labs-playground">
-      <section className="surface lab-tool lab-tool-wide">
-        <div className="lab-tool-head">
-          <p className="eyebrow">JWT Inspector</p>
-          <h2>Decode headers and claims without sending data anywhere.</h2>
+    <div className="wrap tools">
+      <section className="tool tool-wide">
+        <div className="tool-head">
+          <h2>JWT Inspector</h2>
+          <p>Decode headers and claims without sending data anywhere.</p>
         </div>
         <textarea
           value={jwt}
@@ -159,20 +159,20 @@ export function LabsPlayground() {
           aria-label="JWT value"
           maxLength="4096"
         />
-        <div className="lab-output-grid">
+        <div className="tool-output">
           <pre>{jwtDecoded.header}</pre>
           <pre>{jwtDecoded.payload}</pre>
         </div>
-        <p className={jwtDecoded.validShape ? "lab-status lab-status-ok" : "lab-status lab-status-warn"}>
+        <p className={jwtDecoded.validShape ? "status status-ok" : "status status-warn"}>
           {jwtDecoded.warning ||
             (jwtDecoded.validShape ? "Three-part token shape detected." : "Token does not look like header.payload.signature.")}
         </p>
       </section>
 
-      <section className="surface lab-tool">
-        <div className="lab-tool-head">
-          <p className="eyebrow">Log Parser</p>
-          <h2>Turn one operational line into fields.</h2>
+      <section className="tool">
+        <div className="tool-head">
+          <h2>Log Parser</h2>
+          <p>Turn one operational line into fields.</p>
         </div>
         <textarea
           value={logLine}
@@ -189,10 +189,10 @@ export function LabsPlayground() {
         <pre>{JSON.stringify(parsedLog, null, 2)}</pre>
       </section>
 
-      <section className="surface lab-tool">
-        <div className="lab-tool-head">
-          <p className="eyebrow">Detection Matcher</p>
-          <h2>Preview a rule against parsed event state.</h2>
+      <section className="tool">
+        <div className="tool-head">
+          <h2>Detection Matcher</h2>
+          <p>Preview a rule against parsed event state.</p>
         </div>
         <input
           value={rule}
@@ -206,7 +206,7 @@ export function LabsPlayground() {
           maxLength="240"
         />
         <div
-          className="lab-result"
+          className="result"
           data-status={ruleMatch.startsWith("Matched") ? "hit" : "miss"}
           key={ruleMatch}
         >
@@ -216,22 +216,22 @@ export function LabsPlayground() {
       </section>
 
       {inputWarning ? (
-        <section className="surface lab-tool lab-tool-wide lab-security-warning" role="alert">
-          <div className="lab-tool-head">
-            <p className="eyebrow">Input Guard</p>
-            <h2>Potentially unsafe input blocked.</h2>
-          </div>
+        <section className="tool tool-wide" role="alert">
+          <div className="tool-head">
+            <h2>Input Guard</h2>
+            <p>Potentially unsafe input blocked.</p>
+        </div>
           <p>{inputWarning}</p>
         </section>
       ) : null}
 
-      <section className="surface lab-tool">
-        <div className="lab-tool-head">
-          <p className="eyebrow">Risk Scorer</p>
-          <h2>Estimate priority from impact and exploitability.</h2>
+      <section className="tool">
+        <div className="tool-head">
+          <h2>Risk Scorer</h2>
+          <p>Estimate priority from impact and exploitability.</p>
         </div>
         {Object.entries(risk).map(([key, value]) => (
-          <label key={key} className="lab-slider">
+          <label key={key} className="slider">
             <span>{key}</span>
             <input
               type="range"
@@ -244,7 +244,7 @@ export function LabsPlayground() {
           </label>
         ))}
         <div
-          className="lab-result"
+          className="result"
           data-status={riskScore.score >= 8 ? "critical" : riskScore.score >= 6 ? "high" : "calm"}
           key={riskScore.score}
         >
@@ -253,17 +253,17 @@ export function LabsPlayground() {
         </div>
       </section>
 
-      <section className="surface lab-tool">
-        <div className="lab-tool-head">
-          <p className="eyebrow">Packet Flow</p>
-          <h2>Explain the shape of a network exchange.</h2>
+      <section className="tool">
+        <div className="tool-head">
+          <h2>Packet Flow</h2>
+          <p>Explain the shape of a network exchange.</p>
         </div>
-        <div className="chip-row" role="toolbar" aria-label="Packet mode">
+        <div className="pills" role="group" aria-label="Packet mode">
           {["tls", "http"].map((mode) => (
             <button
               key={mode}
               type="button"
-              className={`chip ${packetMode === mode ? "chip-active" : ""}`}
+              className="pill"
               onClick={() => setPacketMode(mode)}
               aria-pressed={packetMode === mode}
             >
@@ -271,19 +271,19 @@ export function LabsPlayground() {
             </button>
           ))}
         </div>
-        <ol className="flow-list">
+        <ol className="flow">
           {packetSteps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
       </section>
 
-      <section className="surface lab-tool lab-tool-wide">
-        <div className="lab-tool-head">
-          <p className="eyebrow">CI Security Preview</p>
-          <h2>A compact gate model for portfolio-quality delivery.</h2>
+      <section className="tool tool-wide">
+        <div className="tool-head">
+          <h2>CI Security Preview</h2>
+          <p>A compact gate model for portfolio-quality delivery.</p>
         </div>
-        <div className="ci-grid">
+        <div className="checks">
           {[
             ["Static build", "pass"],
             ["Content validation", "pass"],
@@ -291,7 +291,7 @@ export function LabsPlayground() {
             ["Secret scan", "pass"],
             ["Link check", "review"]
           ].map(([label, status]) => (
-            <div key={label} className={`ci-check ci-${status}`}>
+            <div key={label} data-status={status}>
               <strong>{label}</strong>
               <span>{status}</span>
             </div>

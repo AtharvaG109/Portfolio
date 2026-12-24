@@ -1,4 +1,4 @@
-import { AnimateIn } from "@/components/animate-in";
+import { PageHero } from "@/components/page-hero";
 import { SiteSearch } from "@/components/site-search";
 import { StructuredData } from "@/components/structured-data";
 import { buildSearchEntries } from "@/lib/search-data";
@@ -29,16 +29,12 @@ export default function SearchPage() {
   const entries = buildSearchEntries();
 
   return (
-    <main id="main-content" tabIndex="-1" className="page-shell page-main">
+    <main id="main-content" tabIndex="-1">
       <StructuredData data={searchSchema} />
-      <AnimateIn className="surface page-hero" delay={0.05}>
-        <p className="eyebrow">Search</p>
-        <h1>Find projects, writing, tools, and technical signals.</h1>
-        <p className="muted hero-copy">
-          This local search index covers the static portfolio content without relying on a backend
-          service or sending queries off the page.
-        </p>
-      </AnimateIn>
+      <PageHero
+        title="Find projects, writing, tools, and technical signals."
+        copy="This local search index covers the static portfolio content without relying on a backend service or sending queries off the page."
+      />
       <SiteSearch entries={entries} />
     </main>
   );

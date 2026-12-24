@@ -5,6 +5,7 @@ import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { StackFigure } from "@/components/stack-figure";
+import { StageList } from "@/components/stage-list";
 
 // The block opens over the first part of the scroll, then each stage lights in turn.
 const OPEN_BY = 0.28;
@@ -15,7 +16,7 @@ function easeInOut(value) {
 }
 
 export function ExplodedStack({ title, systemMap, href, linkLabel }) {
-  const { nodes, edges } = systemMap;
+  const { nodes } = systemMap;
   const trackRef = useRef(null);
   const figureRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -61,23 +62,7 @@ export function ExplodedStack({ title, systemMap, href, linkLabel }) {
               <h2 id="inside-title" className="title">
                 {title}
               </h2>
-              <ol className="stages">
-                {nodes.map((node, index) => {
-                  const handoff = edges.find((edge) => edge.from === node.id);
-
-                  return (
-                    <li key={node.id} data-active={index === activeIndex ? "true" : undefined}>
-                      <h3>{node.label}</h3>
-                      <div className="stage-detail">
-                        <p>
-                          {node.detail}
-                          {handoff ? ` Passes on ${handoff.label}.` : null}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
+              <StageList systemMap={systemMap} activeIndex={activeIndex} />
               <Link href={href} className="more">
                 {linkLabel}
               </Link>
