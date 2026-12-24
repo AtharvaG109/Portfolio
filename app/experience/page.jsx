@@ -30,29 +30,34 @@ export default function ExperiencePage() {
         ]}
       />
 
-      <section className="wrap roles" aria-label="Roles">
-        {experience.map((item) => (
-          <article key={item.role}>
-            <div>
-              <h2>{item.company}</h2>
-              <p>{item.period}</p>
-              <p>{item.location}</p>
-            </div>
-            <div className="flow">
-              <h3>{item.role}</h3>
-              <p>{item.summary}</p>
-              <ul>
-                {item.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-              <p>{item.tags.join(", ")}</p>
-            </div>
-          </article>
-        ))}
-      </section>
+      <Section
+        title="Where performance, observability, and security converge."
+        copy="Most effective where the stack is wide, the debugging trail is messy, and someone needs to keep quality and delivery moving together."
+      >
+        <div className="roles">
+          {experience.map((item) => (
+            <article key={item.role}>
+              <div>
+                <h2>{item.company}</h2>
+                <p>{item.period}</p>
+                <p>{item.location}</p>
+              </div>
+              <div className="flow">
+                <h3>{item.role}</h3>
+                <p>{item.summary}</p>
+                <ul>
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+                <p>{item.tags.join(", ")}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
 
-      <Section title="Graduate study and security training.">
+      <Section title="Graduate study and security training that strengthen the engineering work.">
         <dl className="rows">
           {education.map((item) => (
             <div key={item.degree}>
@@ -98,7 +103,7 @@ export default function ExperiencePage() {
         <PointGrid items={roleFitCards} />
       </Section>
 
-      <Section title="Toolsets that keep showing up.">
+      <Section title="Toolsets that keep showing up across systems, reliability, and security work.">
         <ToolList groups={toolGroups} />
       </Section>
     </main>

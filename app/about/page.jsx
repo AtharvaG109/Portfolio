@@ -235,6 +235,10 @@ export default function AboutPage() {
             </figure>
           ))}
         </div>
+        <p className="page-note">
+          That approach shows up directly in how I build now: clearer threat models, better
+          observability, safer defaults, and fewer assumptions left untested.
+        </p>
       </Section>
 
       <Section title="I like the parts of engineering where small decisions show up later.">

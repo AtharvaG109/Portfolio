@@ -7,10 +7,11 @@ export function ContactPanel() {
       <ContactInterestForm />
 
       <aside className="flow">
+        <h2>Useful conversations start with context.</h2>
         <p>{contactConfig.intro}</p>
         {contactProcess.map((item) => (
           <div key={item.title}>
-            <h2>{item.title}</h2>
+            <h3>{item.title}</h3>
             <p>{item.body}</p>
           </div>
         ))}

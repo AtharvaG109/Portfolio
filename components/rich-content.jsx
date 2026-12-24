@@ -72,7 +72,9 @@ function RichBlock({ block }) {
   if (block.type === "code") {
     return (
       <figure className="code-block">
-        <figcaption>Sanitized example</figcaption>
+        <figcaption>
+          {block.language === "mermaid" ? "Flow diagram source (Mermaid)" : "Sanitized artifact"}
+        </figcaption>
         <pre>
           <code>{block.code}</code>
         </pre>

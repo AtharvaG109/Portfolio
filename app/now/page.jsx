@@ -73,6 +73,10 @@ export default function NowPage() {
 
       <section className="wrap closing">
         <h2 className="title">This page changes as the work does.</h2>
+        <p className="page-lead">
+          Want the deeper version? The projects and writing carry the full evidence behind each line
+          above.
+        </p>
         <div className="actions">
           <Link href="/projects/" className="btn">
             Browse case studies

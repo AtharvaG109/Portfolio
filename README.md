@@ -51,7 +51,6 @@ Edit `lib/site-data.js` to update:
 - education
 - certifications
 - skills and tooling
-- blog posts
 - contact links
 
 Edit `content/blog/*.mdx` and `content/projects/*.mdx` to update long-form writing

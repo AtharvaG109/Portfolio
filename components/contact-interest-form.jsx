@@ -133,6 +133,11 @@ export function ContactInterestForm() {
 
   return (
     <div>
+      <div className="form-intro">
+        <h2>Start a technical conversation.</h2>
+        <p>Share the technical context. I review messages directly and keep contact details private.</p>
+      </div>
+
       <form ref={formRef} className="form" onSubmit={handleSubmit}>
         <div className="honeypot" aria-hidden="true">
           <label htmlFor="company-website">Company website</label>

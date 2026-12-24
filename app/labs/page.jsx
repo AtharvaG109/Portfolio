@@ -32,7 +32,7 @@ export default function LabsPage() {
     <main id="main-content" tabIndex="-1">
       <StructuredData data={labsSchema} />
       <PageHero
-        title="Small security tools you can try here."
+        title="Small security tools that make the portfolio hands-on."
         copy="These browser-only utilities use sanitized sample data to show the same workflows behind my systems and security projects: decode, parse, match, score, explain, and gate."
       />
       <LabsPlayground />

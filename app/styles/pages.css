@@ -4,6 +4,10 @@
   padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 
+.page-head + .block {
+  padding-top: 0;
+}
+
 .page-head h1,
 .case-head h1 {
   max-width: 18ch;
@@ -743,8 +747,17 @@ ol.flow,
   gap: 3.5rem clamp(2rem, 7vw, 7rem);
 }
 
-.contact aside h2 {
-  font-size: 1.1875rem;
+.contact h2 {
+  font-size: var(--size-subtitle);
+}
+
+.form-intro {
+  margin-bottom: 2.5rem;
+}
+
+.form-intro p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
 }
 
 .contact aside div p {

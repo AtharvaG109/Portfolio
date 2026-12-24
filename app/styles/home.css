@@ -242,6 +242,10 @@
   text-align: center;
 }
 
+.closing .page-lead {
+  margin: 0;
+}
+
 .closing .title {
   max-width: 16ch;
 }
