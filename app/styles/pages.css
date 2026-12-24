@@ -951,18 +951,12 @@ ol.flow,
     font-size: 10.5pt;
   }
 
-  .resume .page-head,
+  .resume .page-head {
+    display: none;
+  }
+
   .resume-sheet {
     width: 100%;
-    padding-block: 0;
-  }
-
-  .resume .page-head h1 {
-    font-size: 22pt;
-  }
-
-  .resume .page-head .actions {
-    display: none;
   }
 
   .resume-section {
