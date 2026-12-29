@@ -307,7 +307,92 @@ ol.flow,
   margin-top: auto;
 }
 
+.project-tile-shot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-block: 0;
+}
+
+.project-tile-copy {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.project-tile-picture {
+  align-self: end;
+  max-height: clamp(17rem, 32vw, 26rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding: 1px 1px 0;
+  overflow: hidden;
+}
+
+/* Pictures run off the bottom edge of the tile */
+.project-tile-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.project-tile-picture-window img {
+  width: min(100%, 25rem);
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  .project-tile-shot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .project-tile-copy {
+    padding-bottom: 0;
+  }
+
+  .project-tile-picture {
+    max-height: 20rem;
+  }
+}
+
 /* Case study */
+.case-shots {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.case-shot {
+  margin: 0;
+}
+
+.case-shot > div {
+  padding: clamp(1rem, 4vw, 3.5rem);
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+}
+
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.case-shot-window img {
+  width: min(100%, 28.75rem);
+  margin-inline: auto;
+}
+
+.case-shot figcaption {
+  max-width: 62ch;
+  margin: 1rem auto 0;
+  color: var(--muted);
+  text-align: center;
+}
+
 .case-stages {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

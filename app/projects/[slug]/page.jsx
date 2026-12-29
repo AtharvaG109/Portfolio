@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ProjectDemo } from "@/components/project-demo";
+import { ProjectShot } from "@/components/project-shot";
 import { ProjectTitle } from "@/components/project-title";
 import { ProofTerminal } from "@/components/proof-terminal";
 import { RichContent } from "@/components/rich-content";
@@ -111,6 +112,23 @@ export default async function ProjectPage({ params }) {
           </a>
         ) : null}
       </header>
+
+      {project.screenshots ? (
+        <section className="wrap case-shots" aria-label="Screenshots">
+          {project.screenshots.map((shot, index) => (
+            <figure key={shot.src} className={`case-shot case-shot-${shot.shape}`}>
+              <div>
+                <ProjectShot
+                  shot={shot}
+                  sizes="(max-width: 760px) 90vw, 1100px"
+                  priority={index === 0}
+                />
+              </div>
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
+      ) : null}
 
       {project.systemMap ? (
         <section className="wrap" aria-labelledby="stages-title">

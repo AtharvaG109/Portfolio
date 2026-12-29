@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { ProjectShot } from "@/components/project-shot";
 import { ProjectTitle } from "@/components/project-title";
 import { getSortedProjects, splitProjectTitle } from "@/lib/site-data";
 
@@ -46,9 +47,10 @@ function SelectFilter({ label, value, options, onChange }) {
 function ProjectTile({ project }) {
   const { name, descriptor } = splitProjectTitle(project.title);
   const link = project.links?.[0];
+  const shot = project.screenshots?.[0];
 
-  return (
-    <article className="tile project-tile">
+  const copy = (
+    <>
       <ProjectTitle slug={project.slug} as="h2">
         {name}
       </ProjectTitle>
@@ -74,8 +76,49 @@ function ProjectTile({ project }) {
           </a>
         ) : null}
       </div>
+    </>
+  );
+
+  if (!shot) {
+    return <article className="tile project-tile">{copy}</article>;
+  }
+
+  return (
+    <article className="tile tile-wide project-tile project-tile-shot">
+      <div className="project-tile-copy">{copy}</div>
+      <div className={`project-tile-picture project-tile-picture-${shot.shape}`}>
+        <ProjectShot shot={shot} sizes="(max-width: 760px) 90vw, 640px" />
+      </div>
     </article>
   );
+}
+
+// Picture tiles span both columns. When one would leave a hole beside the tile
+// before it, trade places so the row stays full and tab order matches the page.
+function fillRows(projects) {
+  const rows = [];
+  const queue = [...projects];
+  let column = 0;
+
+  while (queue.length) {
+    const project = queue.shift();
+    if (!project.screenshots) {
+      rows.push(project);
+      column = 1 - column;
+    } else if (column === 0) {
+      rows.push(project);
+    } else {
+      const next = queue.findIndex((item) => !item.screenshots);
+      if (next === -1) {
+        rows.splice(rows.length - 1, 0, project);
+      } else {
+        rows.push(...queue.splice(next, 1), project);
+        column = 0;
+      }
+    }
+  }
+
+  return rows;
 }
 
 export function ProjectShowcase({ projects }) {
@@ -149,7 +192,7 @@ export function ProjectShowcase({ projects }) {
 
       {visibleProjects.length ? (
         <div className="tiles">
-          {visibleProjects.map((project) => (
+          {fillRows(visibleProjects).map((project) => (
             <ProjectTile key={project.slug} project={project} />
           ))}
         </div>
