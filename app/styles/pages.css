@@ -287,6 +287,11 @@ ol.flow,
   margin: 0;
 }
 
+/* An odd tile at the end fills its row */
+.project-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .project-tile {
   padding: clamp(1.75rem, 3vw, 2.5rem);
 }
