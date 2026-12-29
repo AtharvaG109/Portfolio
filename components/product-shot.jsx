@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { withBasePath } from "@/lib/site-data";
 
-export function ProjectShot({ shot, sizes, priority = false }) {
+export function ProductShot({ shot, sizes, priority = false }) {
   return (
     <Image
       src={withBasePath(shot.src)}

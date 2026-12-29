@@ -1,4 +1,5 @@
 import { getSortedContent } from "@/lib/content";
+import { products } from "@/lib/products";
 import { projects, siteConfig } from "@/lib/site-data";
 
 export const dynamic = "force-static";
@@ -21,6 +22,7 @@ export default function sitemap() {
     "/",
     "/about/",
     "/experience/",
+    "/products/",
     "/projects/",
     "/labs/",
     "/workbench/",
@@ -52,5 +54,12 @@ export default function sitemap() {
     priority: 0.75
   }));
 
-  return [...staticEntries, ...projectEntries, ...blogEntries];
+  const productEntries = products.map((product) => ({
+    url: buildUrl(`/products/${product.slug}/`),
+    lastModified: siteLastModified,
+    changeFrequency: "monthly",
+    priority: 0.8
+  }));
+
+  return [...staticEntries, ...productEntries, ...projectEntries, ...blogEntries];
 }

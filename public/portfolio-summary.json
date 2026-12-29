@@ -18,25 +18,36 @@
     "security automation, detection engineering, application security, and CI/CD guardrails",
     "low-level debugging, reverse engineering, and systems security communication"
   ],
+  "products": [
+    {
+      "name": "Prosthoplan",
+      "summary": "Patient records and planning for dentists on iPhone and iPad. Coming to the App Store."
+    },
+    {
+      "name": "FocusForge",
+      "summary": "Pauses a Mac keyboard and helps you stay on task. Coming to the Mac App Store."
+    },
+    {
+      "name": "SpectreFS",
+      "summary": "Keeps private files in a locked, encrypted vault on a Mac. Coming soon."
+    }
+  ],
   "flagship_projects": [
     {
-      "name": "ProsthPlan",
-      "summary": "Local-first iPad clinical workstation with 170 documented green tests, deterministic support, doctor-confirmation gates, audit history, and immutable signed records."
+      "name": "LLM RedTeam Framework",
+      "summary": "Repeatable, CI-gated security testing for LLM apps with replayable, redacted evidence."
+    },
+    {
+      "name": "Enterprise NIDS",
+      "summary": "Turns live or recorded network traffic into verdicts an operator can act on."
     },
     {
       "name": "BreachOps",
       "summary": "Synthetic defensive SOC range with 12 validated missions, timed consequences, evidence-chain grading, a pure scoring engine, and a cinematic 3D command center."
-    },
-    {
-      "name": "FocusForge",
-      "summary": "Native macOS focus utility with fail-open keyboard handling, pointer-safe recovery, private app windows, local companions, and 38 passing tests."
-    },
-    {
-      "name": "SpectreFS",
-      "summary": "v0.3 macOS encrypted-vault technical preview with C++ authenticated storage, XPC isolation, signed share capsules, policy gates, and explicit external-review limits."
     }
   ],
   "routes": {
+    "products": "/products/",
     "projects": "/projects/",
     "labs": "/labs/",
     "writing": "/blog/",

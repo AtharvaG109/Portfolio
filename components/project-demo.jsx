@@ -46,17 +46,6 @@ const demos = {
       { time: "connect4", label: "203.0.113.24:443", signal: "Rule: outbound block exact IPv4", severity: "high" },
       { time: "emit", label: "JSON output", signal: "Deduped event delivered to operator", severity: "ok" }
     ]
-  },
-  "spectrefs-encrypted-vault-filesystem": {
-    title: "Verified vault flow",
-    intro: "A proof-oriented model of client-side authenticated encryption with app-mediated plaintext workflows.",
-    modes: ["Runtime proof", "No-FUSE mode"],
-    events: [
-      { time: "create", label: "Vault created", signal: "OpenSSL-backed scrypt/PBKDF2 compatibility wraps a random master key", severity: "ok" },
-      { time: "put/get", label: "AEAD chunks", signal: "Recovered SHA-256 matches and plaintext markers stay out of vault storage", severity: "ok" },
-      { time: "tamper", label: "Tamper detected", signal: "Wrong password, chunk mutation, manifest mutation, and audit mutation fail verification", severity: "high" },
-      { time: "planned", label: "Next boundary", signal: "XPC helper and E2EE sender signatures remain explicitly planned, not overclaimed", severity: "warn" }
-    ]
   }
 };
 

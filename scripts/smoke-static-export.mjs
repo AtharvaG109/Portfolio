@@ -4,6 +4,10 @@ import { join } from "node:path";
 const outDir = new URL("../out/", import.meta.url).pathname;
 const routes = [
   "index.html",
+  "products/index.html",
+  "products/prosthoplan/index.html",
+  "products/focusforge/index.html",
+  "products/spectrefs/index.html",
   "projects/index.html",
   "projects/enterprise-nids-network-detection-platform/index.html",
   "blog/observability-as-a-root-cause-discipline/index.html",

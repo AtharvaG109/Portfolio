@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { siteConfig } from "@/lib/site-data";
 
 const navItems = [
+  { label: "Products", href: "/products/" },
   { label: "Work", href: "/projects/" },
   { label: "Labs", href: "/labs/" },
   { label: "Writing", href: "/blog/" },

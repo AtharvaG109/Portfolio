@@ -1,10 +1,12 @@
 import Link from "next/link";
 
 import { ExplodedStack } from "@/components/exploded-stack";
+import { ProductIcon } from "@/components/product-icon";
 import { ProjectArt } from "@/components/project-art";
 import { ProjectTitle } from "@/components/project-title";
 import { StructuredData } from "@/components/structured-data";
 import { getSortedContent } from "@/lib/content";
+import { products } from "@/lib/products";
 import {
   buildAbsoluteUrl,
   credentials,
@@ -92,6 +94,29 @@ export default function HomePage() {
         href={`/projects/${sceneProject.slug}/`}
         linkLabel={`Read about ${sceneProject.title}`}
       />
+
+      <section className="wrap block" aria-labelledby="products-title">
+        <h2 id="products-title" className="title">
+          Apps I&apos;ve built.
+        </h2>
+        <div className="tiles product-row">
+          {products.map((product) => (
+            <article key={product.slug} className="tile product-card">
+              <ProductIcon product={product} size={96} />
+              <h3>{product.name}</h3>
+              <p>{product.line}</p>
+              <p className="product-when">{product.availability}</p>
+              <Link
+                href={`/products/${product.slug}/`}
+                className="more"
+                aria-label={`Learn more about ${product.name}`}
+              >
+                Learn more
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="wrap block" aria-labelledby="work-title">
         <h2 id="work-title" className="title">

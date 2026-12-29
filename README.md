@@ -7,7 +7,8 @@ Proof-first Next.js portfolio for product, systems, and security engineering.
 ## Features
 
 - Clean homepage with a scroll-driven exploded view of one project
-- Current case studies for ProsthPlan, BreachOps, FocusForge, and SpectreFS
+- Product pages for Prosthoplan, FocusForge, and SpectreFS (`lib/products.js`), kept free of internal details
+- Case studies for security, systems, and research projects
 - Blog index plus article pages
 - MDX-style content files for writing and project case-study expansions
 - Interactive Labs playground for JWTs, logs, detection rules, risk scoring, packet flows, and CI security gates

@@ -35,7 +35,7 @@ export default function ProjectsPage() {
       <StructuredData data={projectIndexSchema} />
       <PageHero
         title="Projects."
-        copy="Security, systems and product work. Every case study covers the problem, the approach and the proof."
+        copy="Security, systems and research work. Every case study covers the problem, the approach and the proof."
       />
       <ProjectShowcase projects={projects} />
     </main>

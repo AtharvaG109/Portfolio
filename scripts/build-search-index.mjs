@@ -36,6 +36,12 @@ async function buildEntries() {
 
   for (const file of files) {
     const html = await readFile(join(outDir, file), "utf8");
+
+    // Forwarding pages for moved addresses are not content.
+    if (/http-equiv="refresh"/i.test(html)) {
+      continue;
+    }
+
     const title = html.match(/<title>(.*?)<\/title>/i)?.[1]?.replace(/\s*\|\s*Portfolio Page$/, "") ?? file;
     const description =
       html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ??
